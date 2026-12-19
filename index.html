@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Операция «Зови и жми» — клинический квест по базовой сердечно-лёгочной реанимации взрослых (ERC 2025)</title>
+<meta name="description" content="Интерактивная финальная практика по рекомендациям Европейского совета по реанимации (ERC) 2025 г. «Базовая сердечно-лёгочная реанимация взрослых»: 6 клинических станций, распознавание остановки сердца и агональное дыхание, алгоритм «оценка — вызов — СЛР», компрессии 5–6 см и 100–120 в минуту, работа с АНД, 30 минут по пару, до 100 баллов.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Операция «Зови и жми» — клинический квест по базовой сердечно-лёгочной реанимации взрослых (ERC 2025)">
+<meta property="og:description" content="6 станций за 30 минут: распознавание остановки сердца и вызов СМП, роль диспетчера, цепь выживания, электроды и разряд АНД, четыре вызова бригады и защита плана реанимации.">
+<meta name="theme-color" content="#1B7A6B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B7A6B'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='25' fill='%23FFFFFF'%3E30%3A2%3C/text%3E%3Ccircle cx='51' cy='14' r='5' fill='%23C05A2E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#1B7A6B; --teal-dark:#12594E; --teal-soft:#E4F2EF;
+  --terra:#C05A2E; --terra-soft:#F9EAE3;
+  --ink:#1E2A28; --ink-2:#54605E; --line:#E3E9E7;
+  --bg:#FFFFFF; --card:#FFFFFF; --ok:#1E7B44; --bad:#B3372B;
+  --radius:14px; --shadow:0 2px 10px rgba(30,42,40,.08),0 12px 32px rgba(30,42,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.6 "Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Montserrat","Manrope",ui-sans-serif,system-ui,sans-serif;line-height:1.2;text-wrap:balance}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Top bar ===== */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:14px;padding:10px 0;flex-wrap:wrap}
+.brand{font-family:"Montserrat","Manrope",ui-sans-serif,system-ui,sans-serif;font-weight:800;font-size:15px;color:var(--teal-dark);letter-spacing:.02em;white-space:nowrap}
+.brand span{color:var(--terra)}
+.timer{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;font-size:17px;background:var(--teal-soft);color:var(--teal-dark);padding:6px 14px;border-radius:999px;min-width:86px;text-align:center}
+.timer.warn{background:var(--terra-soft);color:var(--terra)}
+.score-pill{font-weight:700;font-size:14px;color:var(--ink-2)}
+.score-pill b{color:var(--ink)}
+.progress{flex-basis:100%;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--terra));border-radius:999px;transition:width .4s ease}
+.reminder{display:none;margin:10px auto 0;max-width:880px;background:var(--terra-soft);border:1px solid #EFC9B6;color:var(--terra);border-radius:var(--radius);padding:10px 16px;font-weight:600}
+.reminder.show{display:block}
+
+/* ===== Layout / cards ===== */
+main{padding:26px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+@media(max-width:560px){.card{padding:18px}}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+h1{font-size:clamp(26px,5vw,38px);margin-bottom:12px}
+h2{font-size:clamp(21px,4vw,27px);margin-bottom:10px}
+.lead{color:var(--ink-2);font-size:16.5px;max-width:68ch}
+.case-box{margin:14px 0;background:#F6FAF9;border:1px solid #D4E6E2;border-left:4px solid var(--teal);border-radius:10px;padding:13px 16px;font-size:15px;color:var(--ink)}
+.case-box b{color:var(--teal-dark)}
+.station-meta{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.tag{font-size:13px;font-weight:700;background:var(--teal-soft);color:var(--teal-dark);border-radius:999px;padding:4px 12px}
+.tag.terra{background:var(--terra-soft);color:var(--terra)}
+.rule-list{margin:14px 0 0;padding-left:0;list-style:none}
+.rule-list li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.rule-list li:last-child{border-bottom:0}
+.rule-list li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--teal)}
+.rule-list li b{color:var(--teal-dark)}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 26px;border-radius:12px;border:0;font-weight:800;font-size:16px;background:var(--teal);color:#fff;transition:transform .12s ease,background .12s ease}
+.btn:hover{background:var(--teal-dark)}
+.btn:active{transform:scale(.98)}
+.btn.terra{background:var(--terra)}
+.btn.terra:hover{background:#A84B24}
+.btn.ghost{background:#fff;color:var(--teal-dark);border:2px solid var(--teal)}
+.btn.ghost:hover{background:var(--teal-soft)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.small{min-height:40px;padding:8px 16px;font-size:14px;border-radius:10px}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.hint-btn{background:none;border:none;color:var(--terra);font-weight:700;font-size:14px;text-decoration:underline dotted;padding:8px 4px;min-height:44px}
+.hint-box{display:none;margin-top:12px;background:var(--terra-soft);border-left:4px solid var(--terra);border-radius:8px;padding:12px 16px;font-size:15px}
+.hint-box.show{display:block}
+
+/* ===== Inputs ===== */
+.field{margin:14px 0}
+.field label{display:block;font-weight:700;margin-bottom:6px}
+.field input[type=text],.field textarea,.field select{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal);outline:none}
+.field .note{font-size:13px;color:var(--ink-2);margin-top:4px}
+.field .err{color:var(--bad);font-weight:600}
+
+/* ===== Quiz / options ===== */
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;font-size:15.5px;min-height:52px;transition:border-color .12s,background .12s}
+.opt:hover{border-color:var(--teal)}
+.opt .k{flex:0 0 28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px}
+.opt.correct{border-color:var(--ok);background:#EAF6EE}
+.opt.correct .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:#FBEEEC}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;opacity:.9}
+.feedback{display:none;margin-top:14px;border-radius:12px;padding:14px 18px;font-size:15px}
+.feedback.show{display:block}
+.feedback.ok{background:#EAF6EE;border:1px solid #BFE3CB;color:#14532D}
+.feedback.bad{background:#FBEEEC;border:1px solid #F0CFC9;color:#7A271A}
+.feedback.info{background:var(--teal-soft);border:1px solid #BFDED7;color:var(--teal-dark)}
+
+/* ===== Builder (S2) ===== */
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chip{background:#fff;border:2px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;min-height:44px;text-align:left;transition:border-color .12s}
+.chip:hover{border-color:var(--teal)}
+.chip.used{opacity:.35;pointer-events:none}
+.assemble{min-height:120px;border:2px dashed var(--teal);border-radius:12px;padding:12px;background:var(--teal-soft)}
+.assemble .chip{display:block;width:100%;margin:6px 0;background:#fff}
+.assemble .empty{color:var(--ink-2);font-size:14px;padding:6px}
+.seq-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:12px;margin-right:8px}
+
+/* ===== Slots (S3) ===== */
+.frag{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15px;min-height:52px}
+.frag:hover{border-color:var(--teal)}
+.frag .k{flex:0 0 26px;height:26px;border-radius:8px;background:var(--teal-soft);color:var(--teal-dark);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.frag.used{opacity:.35;pointer-events:none}
+.slots{margin:14px 0}
+.slot{display:flex;gap:10px;align-items:center;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;min-height:56px;cursor:pointer}
+.slot .lbl{flex:0 0 124px;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--terra)}
+.slot.filled{border-style:solid;border-color:var(--teal);background:var(--teal-soft)}
+.scheme{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0;font-size:13px;font-weight:700}
+.scheme span{background:var(--terra-soft);color:var(--terra);border-radius:8px;padding:5px 10px}
+.scheme i{color:var(--ink-2);font-style:normal;align-self:center}
+
+/* ===== Cards grid (S4) ===== */
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin:12px 0}
+.pick{border:2px solid var(--line);border-radius:12px;background:#fff;padding:14px;text-align:left;font-size:14.5px;min-height:84px;transition:border-color .12s,background .12s}
+.pick:hover{border-color:var(--teal)}
+.pick.sel{border-color:var(--teal);background:var(--teal-soft)}
+.pick.sel::after{content:"✓";float:right;font-weight:900;color:var(--teal)}
+.subhead{font-weight:800;margin:20px 0 6px;color:var(--teal-dark)}
+.sim{margin-top:14px;background:var(--teal-soft);border-radius:12px;padding:16px;display:none}
+.sim.show{display:block}
+
+/* ===== Chat (S5) ===== */
+.chat{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:14px 0}
+.chat-head{background:var(--teal);color:#fff;font-weight:700;padding:10px 16px;font-size:14px}
+.chat-body{padding:16px;max-height:360px;overflow-y:auto;background:#FAFCFB}
+.msg{max-width:86%;border-radius:14px;padding:10px 14px;margin:8px 0;font-size:15px}
+.msg.stu{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{background:var(--teal);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg.sys{background:var(--terra-soft);color:var(--terra);font-size:14px;font-weight:600;max-width:100%;text-align:center}
+.msg .who-tag{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--terra);margin-bottom:3px}
+
+/* ===== Final ===== */
+.total-big{font-family:"Montserrat","Manrope",sans-serif;font-size:clamp(40px,9vw,60px);font-weight:800;color:var(--teal-dark);line-height:1}
+.verdict{font-size:19px;font-weight:800;margin:10px 0}
+.badge{display:inline-block;background:linear-gradient(120deg,var(--teal),var(--terra));color:#fff;font-weight:800;border-radius:999px;padding:8px 20px;font-size:15px;margin:6px 0}
+table.res{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+table.res th,table.res td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.res th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
+table.res td:last-child,table.res th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.advice{background:var(--terra-soft);border-left:4px solid var(--terra);border-radius:8px;padding:12px 16px;margin:10px 0;font-size:15px}
+.brief-box{background:var(--teal-soft);border-radius:12px;padding:16px;margin:14px 0}
+.brief-box p{margin:6px 0;font-size:15px}
+
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;background:rgba(20,30,28,.5);display:none;align-items:center;justify-content:center;z-index:100;padding:18px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:80vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow)}
+.lb-row{display:flex;justify-content:space-between;gap:10px;padding:9px 4px;border-bottom:1px dashed var(--line);font-size:15px}
+.lb-row.you{background:var(--teal-soft);border-radius:8px;padding:9px 10px;font-weight:800}
+footer{padding:24px 0;color:var(--ink-2);font-size:13px;text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;font-size:14px;display:none;z-index:200}
+.toast.show{display:block}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">ОПЕРАЦИЯ <span>«ЗОВИ И ЖМИ»</span></div>
+    <div class="score-pill" id="scorePill" hidden>Баллы: <b id="scoreNow">0</b></div>
+    <div class="timer" id="timer" hidden>30:00</div>
+  </div>
+  <div class="wrap"><div class="progress" id="progressBar" hidden><i id="progressFill"></i></div></div>
+</header>
+<div class="reminder" id="reminder">⏳ Осталось 5 минут. Если застряли на станции — берите подсказку (−2) и двигайтесь дальше.</div>
+
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-card" id="modalBody"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer>Кафедра факультетской педиатрии и неонатологии · БашГМУ · Рекомендации ERC 2025 по базовой СЛР взрослых</footer>
+
+<script>
+'use strict';
+/* ================= Данные (Рекомендации ERC 2025 по базовой СЛР взрослых) ================= */
+const SAVE_KEY='op_erc_bls_2025_v1';
+const TOTAL_TIME=30*60;
+
+const STATIONS={
+ 1:{name:'Распознавание и вызов',icon:'📞',skill:'Остановка сердца, агональное дыхание, диспетчер',minutes:5,max:12,
+    hint:'Остановку сердца предполагают у любого человека без сознания: сначала вызывают СМП (громкая связь), затем оценивают дыхание, ожидая ответа диспетчера. Агональное дыхание встречается в 30–60% случаев остановки сердца; редкое, шумное, клокочущее дыхание, стоны и вздохи, а также частое поверхностное дыхание — признаки остановки. После судорог оценивают дыхание. Компрессии: 5–6 см, 100–120 в минуту, полное расправление, фракция компрессий не менее 60%. Диспетчер инструктирует компрессии без вентиляции, если звонящий не умеет дышать.'},
+ 2:{name:'Алгоритм «Оценка — вызов — СЛР»',icon:'🧭',skill:'Последовательность действий очевидца',minutes:5,max:15,
+    hint:'Порядок действий очевидца: безопасность → проверка реакции → немедленный вызов СМП с громкой связью → оценка дыхания в ожидании оператора → СЛР 30:2 (или непрерывные компрессии, если спасатель не обучен) → АНД, как только он доставлен. У спортсменов после коллапса дыхание может казаться почти нормальным, а глаза оставаться открытыми — это не повод откладывать СЛР.'},
+ 3:{name:'Цепь выживания',icon:'🔗',skill:'От коллапса до разряда АНД',minutes:4,max:15,
+    hint:'Цепь выживания при внебольничной остановке сердца: распознавание коллапса → вызов СМП и инструктаж диспетчера → ранние высококачественные компрессии → вентиляция 30:2 или непрерывные компрессии → ранняя дефибрилляция АНД и передача бригаде. Каждая минута задержки разряда при ФЖ/ЖТ повышает вероятность неудачи прекращения фибрилляции на 6% и снижает выживаемость на 3–6%.'},
+ 4:{name:'АНД: электроды и разряд',icon:'⚡',skill:'Безопасность, анализ ритма, разряд',minutes:5,max:15,
+    hint:'АНД подключают только к человеку, который не реагирует и дышит ненормально. СЛР не откладывают в ожидании аппарата, но как только он доставлен — включают и накладывают электроды на обнажённую кожу (переднебоковая позиция). Во время анализа ритма никто не касается пострадавшего. Если разряд показан — наносят немедленно, без дополнительных циклов СЛР; затем сразу возобновляют компрессии. При асистолии разряд не наносят.'},
+ 5:{name:'Четыре вызова бригады',icon:'🚑',skill:'Очевидец, диспетчер, женщина в бюстгальтере, спортсмен',minutes:5,max:18,
+    hint:'Один спасатель с телефоном: вызов с громкой связью, оценка дыхания и сразу СЛР. Диспетчер исходит из того, что звонящий не умеет СЛР, и инструктирует компрессии без вентиляции; про АНД спрашивают после начала СЛР. Электроды накладывают на обнажённую кожу: бюстгальтер можно сдвинуть, снимать его рутинно не требуется. У спортсмена после коллапса остановку сердца распознают по отсутствию реакции, даже если дыхание кажется сохранным.'},
+ 6:{name:'Защита плана реанимации',icon:'📋',skill:'Качество СЛР, ожирение, команда',minutes:4,max:15,
+    hint:'Качество СЛР измеряют: глубина 5–6 см, частота 100–120 в минуту, полное расправление грудной клетки, фракция компрессий не ниже 60%. У пациентов с ожирением — стандартная СЛР 30:2. В стационаре активируют «режим СЛР» матраса, спинные доски не используют, пациента на пол не перемещают. После установки надгортанного воздуховода или интубации — непрерывные компрессии с асинхронной вентиляцией. После события — разбор качества и психологическая поддержка спасателей.'}
+};
+
+const S1_QUESTIONS=[
+ {q:'У кого следует предполагать остановку сердца и когда вызывать службу экстренной помощи?',
+  opts:[
+    'Только при подтверждённом отсутствии пульса на сонной артерии в течение 10 секунд',
+    'У любого человека без сознания: немедленно вызвать СМП, а затем оценить дыхание, ожидая ответа оператора — подтверждать патологическое дыхание до вызова больше не требуется',
+    'Только если два свидетеля независимо подтвердят отсутствие дыхания'
+  ],
+  correct:1,
+  fb:'В рекомендациях ERC 2025 подчёркнута необходимость вызова экстренных служб для любого человека без сознания: спасателям больше не нужно подтверждать наличие аномального дыхания перед вызовом. Порядок действий — «сначала позвоните, а затем оцените дыхание», а диспетчер при необходимости поможет распознать патологическое дыхание. Критерии «не реагирует и не дышит нормально» обладают очень высокой чувствительностью: гипердиагностика допустима, поскольку риск задержки СЛР несопоставимо выше риска начать реанимацию при другом угрожающем жизни состоянии.'},
+ {q:'Как оценивать агональное дыхание?',
+  opts:[
+    'Это признак сохранного кровообращения, поэтому СЛР начинать не нужно',
+    'Оно встречается редко (менее 5% случаев) и практически не влияет на распознавание остановки сердца',
+    'Это патологический тип дыхания, который наблюдается в 30–60% случаев остановки сердца, чаще всего в её начальной стадии: он говорит о сохранной функции ствола мозга и связан с лучшими исходами, но признаком жизни не является'
+  ],
+  correct:2,
+  fb:'Агональное дыхание — патологический тип дыхания, наблюдается в 30–60% случаев остановки сердца и наиболее характерно для её начальной стадии. Его наличие свидетельствует о сохранении остаточной функции ствола головного мозга и ассоциируется с более благоприятными исходами, однако очевидцы часто описывают его как «признак жизни»: задыхание, хватание ртом воздуха, редкое или едва заметное дыхание, стоны, глубокие вздохи, клокотание, хрипы. Неправильная интерпретация патологического дыхания остаётся главным препятствием для распознавания остановки сердца.'},
+ {q:'Как диспетчер должен инструктировать звонящего по проведению СЛР?',
+  opts:[
+    'Исходить из того, что звонящий не умеет проводить СЛР, и инструктировать компрессии без искусственного дыхания; если звонящий сообщит, что умеет дышать, — переходить к СЛР 30:2; после начала СЛР спросить про АНД и при наличии второго очевидца направить его за аппаратом',
+    'Всегда инструктировать СЛР 30:2, поскольку вентиляция при остановке сердца важнее компрессий',
+    'Сначала добиться от звонящего подтверждения отсутствия пульса, и только затем начинать инструктаж'
+  ],
+  correct:0,
+  fb:'Диспетчеры должны использовать стандартизированные протоколы распознавания остановки сердца, а после её идентификации — давать инструкции по СЛР всем звонящим. Они исходят из того, что звонящий не умеет проводить СЛР, и инструктируют компрессии грудной клетки без искусственного дыхания; если звонящий впоследствии сообщает, что умеет выполнять искусственное дыхание, инструктаж переходит на режим 30:2. После начала СЛР диспетчер спрашивает, есть ли на месте АНД, и при наличии более одного очевидца направляет одного из них к ближайшему аппарату. Инструктаж диспетчера ассоциирован с ростом выживаемости до выписки (ОШ 1,67).'},
+ {q:'Какие параметры высококачественных компрессий грудной клетки установлены?',
+  opts:[
+    'Глубина 4–5 см, частота 80–100 в минуту, опора на грудную клетку для экономии сил',
+    'Глубина 5–6 см (не более 6 см), частота 100–120 в минуту, полное расправление грудной клетки, минимальные перерывы; фракция компрессий не менее 60%, а пауза на два вдоха — не более 10 секунд',
+    'Глубина не менее 6 см, частота 120–140 в минуту, обязательная проверка пульса после каждого цикла'
+  ],
+  correct:1,
+  fb:'Компрессии выполняют на глубину 5–6 см с частотой 100–120 в минуту, с минимальными перерывами, позволяя грудной клетке полностью расправляться и избегая опоры на неё между нажатиями. Основание ладони располагают в центре грудной клетки, то есть в нижней половине грудины; руки выпрямлены, плечи вертикально над грудной клеткой. Время отсутствия контакта с грудью должно быть минимальным, а фракция компрессий — не менее 60%; максимальная пауза на два вдоха не должна превышать 10 секунд.'},
+ {q:'Что рекомендовано при проведении СЛР на мягкой поверхности и у пациентов с ожирением?',
+  opts:[
+    'При ожирении изменить соотношение на 15:2 и уменьшить глубину компрессий',
+    'Переместить пострадавшего с кровати на пол до начала компрессий и подложить спинную доску',
+    'Компрессии выполняют на твёрдой поверхности, но пациента с кровати на пол не перемещают: СЛР начинают на кровати и при необходимости компрессируют глубже, чтобы компенсировать прогиб матраса; в стационаре активируют «режим СЛР» матраса, спинные доски не рекомендуются, а у пациентов с ожирением применяют стандартную СЛР 30:2 без изменений'
+  ],
+  correct:2,
+  fb:'СЛР наиболее эффективна на твёрдой поверхности, однако спасателям не следует перемещать пострадавшего с мягкой поверхности на пол: это задерживает начало компрессий и повышает риск травмы для спасателя. СЛР начинают на кровати и при необходимости компрессируют глубже. В стационаре при наличии «режима СЛР» у матраса этот режим активируют; спинные доски (подкладные щиты) ERC не рекомендует. У пациентов с ожирением применяют стандартные протоколы СЛР 30:2 без изменений. Также ERC рекомендует воздерживаться от рутинного использования только положения с приподнятым головным концом.'},
+ {q:'Что из перечисленного соответствует рекомендациям ERC 2025 по АНД, безопасности и поддержке спасателей?',
+  opts:[
+    'АНД может использовать любой человек без специального обучения; шкафы с АНД не запирают (24/7); приоритет — электроды на обнажённой коже в правильном положении, бюстгальтер при необходимости сдвигают, а не снимают; очевидцам и неподготовленным спасателям предлагают психологическую поддержку',
+    'АНД применяет только медработник; шкафы запирают от краж, а пострадавшую женщину обязательно полностью раздевают перед наложением электродов',
+    'АНД следует держать запертым, а металлические элементы бюстгальтера обязательно удалять, так как они опасны при разряде'
+  ],
+  correct:0,
+  fb:'Любой человек может использовать АНД без специального обучения, а места их размещения обозначают заметными знаками. Шкафы с АНД рекомендовано не запирать: дополнительное время доступа снижает шансы на выживание, а риск кражи или вандализма низкий (менее 2%). Электроды накладывают на обнажённую кожу в правильное положение; если это можно сделать, не расстегивая и не разрезая бюстгальтер, его допустимо оставить, при помехах — сдвинуть. Спасатели должны ставить спасение жизни выше соображений скромности. ERC также признаёт, что для многих неподготовленных спасателей участие в реанимации — потенциально травмирующее событие, и таким людям следует предлагать психологическую поддержку.'}
+];
+
+const S2_BANK=[
+ {id:'b1',t:'Убедиться, что приближаться безопасно, и проверить реакцию на внешние раздражители: окликнуть и осторожно встряхнуть за плечи',good:1},
+ {id:'b2',t:'Немедленно вызвать местную службу экстренной помощи с мобильного телефона, включив громкую связь, и не откладывать вызов до подтверждения характера дыхания',good:1},
+ {id:'b3',t:'Пока ожидать ответа оператора, открыть дыхательные пути и оценить дыхание: редкие хрипящие вздохи расценить как патологическое дыхание и признак остановки сердца',good:1},
+ {id:'b4',t:'Начать СЛР 30:2 (или непрерывные компрессии, если спасатель не обучен) и, как только АНД доставлен, наложить электроды и следовать его голосовым командам',good:1},
+ {id:'x1',t:'Проверять пульс на сонной артерии в течение минуты и вызывать СМП только при его отсутствии',good:0},
+ {id:'x2',t:'Уложить пострадавшего в восстановительное положение и дождаться бригады, поскольку вздохи сохранены',good:0},
+ {id:'x3',t:'Дать понюхать нашатырь и похлопать по щекам, отложив вызов до прояснения сознания',good:0},
+ {id:'x4',t:'При судорожных подёргиваниях дождаться их окончания и не начинать СЛР, чтобы не причинить вред',good:0},
+ {id:'x5',t:'Начать с двух вдохов, поскольку при остановке сердца в первую очередь страдает дыхание',good:0},
+ {id:'x6',t:'Дождаться прибытия бригады СМП, чтобы не повредить грудную клетку компрессиями',good:0}
+];
+const S2_ORDER=['b1','b2','b3','b4'];
+const S2_DIFF=[
+ {id:'arrest',t:'Это остановка сердца: у спортсменов после коллапса может сохраняться почти нормальное или частое поверхностное дыхание и открытые глаза, поэтому при отсутствии реакции начинают СЛР и как можно быстрее применяют АНД, не откладывая помощь',ok:1},
+ {id:'heat',t:'Это тепловой удар: перенести в тень, дать воды и начинать СЛР только при полном отсутствии дыхания',ok:0},
+ {id:'seizure',t:'Это эпилептический приступ: дождаться окончания судорог и не начинать СЛР, пока не появится уверенность в остановке сердца',ok:0}
+];
+
+const S3_FRAGS=[
+ {id:'f1',t:'Коллапс и распознавание: человек не реагирует и не дышит нормально — агональное, редкое шумное или частое поверхностное дыхание тоже считают признаком остановки сердца; кратковременные судороги не должны задерживать распознавание.'},
+ {id:'f2',t:'Вызов СМП и инструктаж диспетчера: диспетчер помогает распознать остановку сердца и инструктирует очевидца по компрессиям, а при наличии второго очевидца направляет его за АНД.'},
+ {id:'f3',t:'Ранние высококачественные компрессии: глубина 5–6 см, частота 100–120 в минуту, полное расправление грудной клетки, минимальные перерывы и фракция компрессий не ниже 60%.'},
+ {id:'f4',t:'Вентиляция: 30 компрессий на 2 вдоха, если спасатель обучен и готов дышать, либо непрерывные компрессии без вентиляции, если не обучен; пауза на два вдоха — не более 10 секунд.'},
+ {id:'f5',t:'Ранняя дефибрилляция: АНД накладывают, как только он доставлен, и наносят разряд без задержки — каждая минута промедления при ФЖ/ЖТ повышает вероятность неудачи прекращения фибрилляции на 6% и снижает выживаемость на 3–6%.'}
+];
+const S3_ORDER=['f1','f2','f3','f4','f5'];
+const S3_LABELS=['Коллапс','Вызов','Компрессии','Дыхание','АНД'];
+
+const S4_STEPS=[
+ {id:'w1',t:'Наложить электроды АНД на обнажённую грудную кожу в переднебоковой позиции: один ниже правой ключицы справа от грудины, второй — на левом боку по средней подмышечной линии; во время анализа ритма никто не касается пострадавшего (ЕОК IC)',ok:1},
+ {id:'w2',t:'Если АНД показал разряд — нанести его немедленно, без дополнительных циклов СЛР: полностью автоматические модели разряд наносят сами, полуавтоматические требуют нажатия кнопки',ok:1},
+ {id:'w3',t:'Сразу после разряда, а при отсутствии показаний — сразу после анализа ритма, немедленно возобновить компрессии и продолжать СЛР по командам АНД, удерживая фракцию компрессий не ниже 60%',ok:1},
+ {id:'l1',t:'Провести два полных цикла СЛР (около 2 минут) перед дефибрилляцией, чтобы «подготовить» миокард к разряду',ok:0},
+ {id:'l2',t:'Отложить наложение электродов до прибытия бригады СМП, которая оценит ритм профессиональным дефибриллятором',ok:0},
+ {id:'l3',t:'Прерывать компрессии и проверять пульс после каждого разряда и каждого анализа ритма',ok:0},
+ {id:'l4',t:'Наклеить электроды поверх одежды, если снять её быстро не удаётся: главное — успеть нанести разряд',ok:0},
+ {id:'l5',t:'Нанести разряд при асистолии, чтобы «запустить» сердце',ok:0}
+];
+const S4_CONTROLS=[
+ {id:'c1',t:'АНД подключают только к человеку, который не реагирует и дышит ненормально: СЛР не откладывают в ожидании аппарата, но как только он доставлен — включают, накладывают электроды и при показаниях наносят разряд без задержки',ok:1},
+ {id:'c2',t:'Перед каждым разрядом обязательны дополнительные циклы СЛР: сначала стабилизировать миокард, затем дефибриллировать',ok:0}
+];
+
+const S5_ROUNDS=[
+ {who:'Торговый центр · Мужчина 62 лет',
+  stu:'Вы один, в руке мобильный телефон. Мужчина упал, не реагирует, изредка хрипло вздыхает. Что делаете?',
+  opts:[
+   {t:'Проверить пульс на сонной артерии в течение минуты и только потом звонить в СМП: без подтверждения пульса вызов преждевременен.',score:0,fail:1,
+    failMsg:'Опасный тупик! В рекомендациях ERC 2025 подтверждать патологическое дыхание или проверять пульс до вызова больше не требуется: СМП вызывают при любом человеке без сознания. Редкие хрипящие вздохи — агональное дыхание, то есть признак остановки сердца. Каждая минута задержки снижает шансы на выживание.'},
+   {t:'Набрать СМП с громкой связью, оценить дыхание, ожидая ответа оператора, и сразу начать СЛР 30:2, следуя инструкциям диспетчера; как только АНД доставлен — применить его.',score:4},
+   {t:'Позвать на помощь, начать компрессии и позвонить в СМП после первого цикла СЛР, чтобы не терять время.',score:2}
+  ]},
+ {who:'Диспетчерский пульт · Звонок очевидца',
+  stu:'Очевидец сообщает, что мужчина без сознания и «как-то странно дышит». На вопрос, умеет ли он проводить СЛР, отвечает: «нет, никогда не пробовал». Что инструктируете?',
+  opts:[
+   {t:'Инструктировать компрессии грудной клетки без искусственного дыхания простыми словами; если звонящий позже сообщит, что умеет дышать, — перейти на 30:2; после начала СЛР спросить про АНД и при наличии второго очевидца направить его за аппаратом.',score:5},
+   {t:'Инструктировать СЛР 30:2: при остановке сердца вентиляция важнее компрессий, поэтому вдохи обязательны.',score:0,fail:1,
+    failMsg:'Опасный тупик! Диспетчер должен исходить из того, что звонящий не умеет проводить СЛР, и инструктировать компрессии без искусственного дыхания — только так помощь начнётся быстро. Если звонящий сообщит, что умеет дышать, инструктаж переходит на 30:2. Инструктаж диспетчера ассоциирован с ростом выживаемости (ОШ 1,67).'},
+   {t:'Сказать звонящему дождаться бригады и не трогать пострадавшего, чтобы не навредить, а самому продолжать опрос.',score:2}
+  ]},
+ {who:'Фитнес-клуб · Женщина 70 лет',
+  stu:'Остановка сердца, вы с напарником проводите компрессии. Пострадавшая в бюстгальтере, кожа сухая, АНД уже у вас в руках. Что делаете?',
+  opts:[
+   {t:'Полностью снять бюстгальтер, потратив на это полминуты: электроды должны лежать идеально ровно.',score:2},
+   {t:'Не накладывать электроды, чтобы не обнажать грудь пострадавшей: дождаться женского медработника или бригады СМП.',score:0,fail:1,
+    failMsg:'Опасный тупик! Задержка дефибрилляции из-за соображений скромности недопустима: женщины реже получают СЛР и дефибрилляцию от очевидцев. Приоритет — электроды на обнажённой коже в правильном положении; бюстгальтер при необходимости сдвигают, а спасатели должны ставить спасение жизни выше соображений скромности.'},
+   {t:'Сдвинуть бюстгальтер, наклеить электроды на обнажённую кожу в переднебоковой позиции и продолжать СЛР, не касаясь пострадавшей во время анализа ритма.',score:5}
+  ]},
+ {who:'Марафон · Мужчина 24 года',
+  stu:'Спортсмен упал на дистанции. Глаза открыты, дыхание частое и поверхностное, на оклик не реагирует. Зрители предлагают отнести его в тень и дать воды. Ваши действия?',
+  opts:[
+   {t:'Расценить состояние как остановку сердца: у спортсменов после коллапса дыхание может казаться почти нормальным, а глаза оставаться открытыми; начать СЛР и как можно быстрее применить АНД, параллельно вызвав СМП.',score:4},
+   {t:'Уложить в восстановительное положение и дождаться бригады: дыхание сохранено, значит остановки сердца нет.',score:0,fail:1,
+    failMsg:'Опасный тупик! После остановки сердца у спортсменов может сохраняться регулярное или частое поверхностное дыхание и открытые глаза — это не признак жизни. Если человек не реагирует, предполагают остановку сердца и немедленно начинают СЛР; ожидание «улучшения дыхания» стоит необратимой задержки.'},
+   {t:'Начать СЛР, но каждые 30 секунд прерываться на проверку пульса, чтобы убедиться в её необходимости.',score:2}
+  ]}
+];
+
+const S6_CASES=[
+ {id:'case_mall',t:'Мужчина 62 лет, остановка сердца в торговом центре: очевидец начал СЛР под руководством диспетчера, АНД доставлен через 3 минуты, разряд нанесён, восстановилось спонтанное кровообращение, пациент без сознания',needTx:'mall_tx',needCtrl:'k_mall'},
+ {id:'case_obesity',t:'Женщина 54 лет с ожирением III степени, остановка сердца в палате: СЛР проводится на кровати с активированным «режимом СЛР», прибыла бригада',needTx:'obesity_tx',needCtrl:'k_obesity'},
+ {id:'case_team',t:'Мужчина 45 лет, остановка сердца в стационаре: установлен надгортанный воздуховод, компрессии продолжаются, фракция компрессий 72%',needTx:'team_tx',needCtrl:'k_team'}
+];
+const S6_TXS=[
+ {id:'mall_tx',t:'Продолжать СЛР 30:2 и работу с АНД по его командам до передачи бригаде: оценивать ритм каждые 2 минуты, минимально прерывать компрессии, обеспечить проходимость дыхательных путей'},
+ {id:'obesity_tx',t:'Стандартная СЛР 30:2 без изменений на кровати с активированным «режимом СЛР»: при необходимости компрессировать глубже для компенсации прогиба матраса, спинную доску не подкладывать, пострадавшую на пол не перемещать'},
+ {id:'team_tx',t:'Непрерывные компрессии с асинхронной вентиляцией под положительным давлением после установки надгортанного воздуховода, с ротацией спасателей и минимальными паузами'},
+ {id:'wrong_tx',t:'Изменить соотношение на 15:2 и уменьшить глубину компрессий до 4 см, чтобы снизить утомление спасателей'}
+];
+const S6_CTRL=[
+ {id:'k_mall',t:'Передача бригаде с указанием времени коллапса, начала СЛР и нанесения разрядов; контроль качества СЛР (фракция компрессий, глубина, частота) по данным АНД и предложение психологической поддержки очевидцам'},
+ {id:'k_obesity',t:'Контроль глубины и частоты компрессий с учётом мягкой поверхности, ротация спасателей каждые 2 минуты, разбор качества СЛР после события'},
+ {id:'k_team',t:'Мониторинг фракции компрессий и времени без контакта с грудной клеткой, капнография и контроль вентиляции, разбор события командой после реанимации'},
+ {id:'k_wrong',t:'Оценивать качество СЛР только по субъективному ощущению спасателя, без учёта фракции компрессий и обратной связи'}
+];
+
+const VERB_SUFFIXES=['ть','тся','ться','ю','ешь','ет','ем','ете','ут','ют','ишь','ит','им','ите','ат','ят','гу','жу','чу','шь','ла','ло','ли','л','те'];
+const VERBS=['наносите','используйте','ведите','вызывайте','приходите','контролируйте','следите','давайте','принимайте','купайте','увлажняйте','избегайте','продолжайте','соблюдайте','обратитесь','покажите','сообщите','отмечайте','привейте','исключите','проверьте','смазывайте'];
+
+/* ================= Утилиты ================= */
+const $=s=>document.querySelector(s);
+const app=$('#app');
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function fmtTime(s){s=Math.max(0,s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2400)}
+function track(ev,data){if(Array.isArray(window.dataLayer))window.dataLayer.push(Object.assign({event:ev},data||{}))}
+function hasVerb(text){
+  const low=text.toLowerCase();
+  for(const v of VERBS)if(low.includes(v))return true;
+  const words=low.replace(/[^a-zа-яё\s-]/gi,' ').split(/\s+/).filter(Boolean);
+  return words.some(w=>VERB_SUFFIXES.some(sfx=>w.length>sfx.length+1&&w.endsWith(sfx)));
+}
+
+/* ================= Состояние и таймер ================= */
+let G=null;
+let tickH=null;
+
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(G))}catch(e){}}
+function loadSave(){try{const r=localStorage.getItem(SAVE_KEY);return r?JSON.parse(r):null}catch(e){return null}}
+function clearSave(){try{localStorage.removeItem(SAVE_KEY)}catch(e){}}
+
+function newGame(name){
+  G={name:name,screen:'start_done',stationIdx:0,scores:{},data:{},startTs:Date.now(),remaining:TOTAL_TIME,hintsUsed:{},bonus:0,penalty:0,done:false,reminded:false};
+  save();track('quest_start',{name:name,topic:'erc_bls_2025'});startTick();renderStation(0);
+}
+function startTick(){
+  stopTick();
+  tickH=setInterval(()=>{
+    if(!G||G.done)return;
+    G.remaining--;
+    const t=$('#timer');
+    t.textContent=fmtTime(G.remaining);
+    t.classList.toggle('warn',G.remaining<=300);
+    if(G.remaining===300&&!G.reminded){G.reminded=true;$('#reminder').classList.add('show');save()}
+    if(G.remaining<=0){$('#reminder').classList.remove('show');finishGame(true)}
+  },1000);
+}
+function stopTick(){if(tickH){clearInterval(tickH);tickH=null}}
+
+function totalScore(){let s=G.bonus-G.penalty;for(const k in G.scores)s+=G.scores[k];return Math.min(100,Math.max(0,s))}
+function updateHud(){
+  const inGame=G&&!G.done&&G.screen!=='start';
+  $('#timer').hidden=!inGame;
+  $('#scorePill').hidden=!inGame;
+  $('#progressBar').hidden=!inGame;
+  if(inGame){
+    $('#scoreNow').textContent=totalScore();
+    $('#timer').textContent=fmtTime(G.remaining);
+    $('#timer').classList.toggle('warn',G.remaining<=300);
+    const done=Object.keys(G.scores).length;
+    $('#progressFill').style.width=(done/6*100)+'%';
+  }
+}
+
+/* ================= Каркас станции ================= */
+function stationShell(idx,inner){
+  const st=STATIONS[idx+1];
+  const hintUsed=G.hintsUsed[idx];
+  return `<div class="card">
+    <div class="eyebrow">Станция ${idx+1} из 6 · ${st.icon} ${st.skill}</div>
+    <h2>${st.name}</h2>
+    <div class="station-meta">
+      <span class="tag">⏱ до ${st.minutes} мин</span>
+      <span class="tag terra">макс. ${st.max} баллов</span>
+    </div>
+    ${inner}
+    <div class="btn-row">
+      <button class="hint-btn" id="hintBtn" ${hintUsed?'disabled':''}>💡 Подсказка (−2 балла)${hintUsed?' · использована':''}</button>
+    </div>
+    <div class="hint-box ${hintUsed?'show':''}" id="hintBox">${st.hint}</div>
+  </div>`;
+}
+function bindHint(idx){
+  $('#hintBtn').addEventListener('click',()=>{
+    if(G.hintsUsed[idx])return;
+    G.hintsUsed[idx]=1;G.penalty+=2;
+    $('#hintBox').classList.add('show');$('#hintBtn').disabled=true;
+    $('#hintBtn').textContent='💡 Подсказка использована (−2)';save();updateHud();
+  });
+}
+function completeStation(idx,score,dataKey,dataVal){
+  G.scores[idx]=Math.min(STATIONS[idx+1].max,Math.max(0,score));
+  if(dataKey)G.data[dataKey]=dataVal;
+  save();updateHud();
+}
+function showInterim(idx,bodyText,btnLabel){
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Станция ${idx+1} пройдена</div>
+    <h2>${STATIONS[idx+1].icon} ${STATIONS[idx+1].name}</h2>
+    <div class="feedback info show" style="display:block">${bodyText}</div>
+    <div class="btn-row"><button class="btn" id="nextBtn">${btnLabel}</button></div>
+  </div>`;
+  $('#nextBtn').addEventListener('click',()=>{
+    if(idx+1<6)renderStation(idx+1);else finishGame(false);
+  });
+}
+function speedBonus(idx,usedSec){
+  const par=STATIONS[idx+1].minutes*60;
+  let b=0;
+  if(usedSec<=par*0.6)b=3;else if(usedSec<=par)b=2;else if(usedSec<=par*1.3)b=1;
+  if(b>0)G.bonus+=b;
+  return b;
+}
+
+/* ================= Стартовый экран ================= */
+function renderStart(){
+  G=null;updateHud();stopTick();
+  $('#timer').hidden=true;$('#scorePill').hidden=true;$('#progressBar').hidden=true;
+  $('#reminder').classList.remove('show');
+  const old=loadSave();
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Финальная практика · Рекомендации ERC 2025 по базовой СЛР взрослых</div>
+    <h1>Операция <span style="color:var(--terra)">«Зови и жми»</span></h1>
+    <p class="lead">Вы — очевидец и первый реагирующий. У вас есть <b>30 минут</b> и шесть клинических станций: от распознавания остановки сердца и агонального дыхания до алгоритма «оценка — вызов — СЛР», компрессий 5–6 см с частотой 100–120 в минуту, работы с автоматическим наружным дефибриллятором, четырёх вызовов и защиты плана реанимации. Наберите <b>70+ баллов</b> — и получите допуск к проведению базовой СЛР у взрослых.
+    <ul class="rule-list">
+      <li><b>6 станций</b> — распознавание остановки сердца и вызов СМП, алгоритм «оценка — вызов — СЛР» с дифдиагностикой, цепь выживания, электроды и разряд АНД, дежурство по четырём вызовам и защита плана реанимации.</li>
+      <li><b>Максимум 100 баллов.</b> Вердикт «Допуск к ведению подтверждён» — от 70 баллов.</li>
+      <li><b>Подсказка</b> на станции стоит −2 балла, не больше одной на станцию.</li>
+      <li><b>Бонус за скорость</b> — до +3 баллов за быстро пройденную станцию.</li>
+      <li>Таймер <b>не остановить</b>: на 25-й минуте напомним, на 30-й — принудительный финал.</li>
+      <li>Весь контент — по Рекомендации ERC 2025 по базовой СЛР взрослых (перевод А.А. Науменко, 2025).</li>
+    </ul>
+    <div class="field" style="margin-top:20px">
+      <label for="pname">Ваши ФИО или позывной (группа)</label>
+      <input type="text" id="pname" maxlength="36" placeholder="например, Иванова_П502" autocomplete="off">
+      <div class="note">Попадёт в локальный лидерборд этого браузера и итоговую строку для преподавателя.</div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="goBtn">Начать смену</button>
+      ${old&&!old.done?'<button class="btn ghost" id="resumeBtn">Продолжить сохранённую игру</button>':''}
+    </div>
+  </div>`;
+  const go=()=>{
+    const name=($('#pname').value||'').trim()||'Педиатр';
+    clearSave();newGame(name);
+  };
+  $('#goBtn').addEventListener('click',go);
+  $('#pname').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+  const rb=$('#resumeBtn');
+  if(rb)rb.addEventListener('click',()=>{
+    G=old;startTick();updateHud();
+    if(G.remaining<=300)$('#reminder').classList.add('show');
+    const done=Object.keys(G.scores).length;
+    if(G.stationIdx<6&&done<6)renderStation(G.stationIdx);else finishGame(false);
+  });
+}
+
+/* ================= Станция 1: Распознавание и вызов ================= */
+function renderS1(){
+  const idx=0;G.stationIdx=idx;save();
+  let qi=0,score=0,answered=false;const t0=Date.now();
+  function draw(){
+    const q=S1_QUESTIONS[qi];
+    const opts=q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${'АБВ'[i]}</span><span>${esc(o)}</span></button>`).join('');
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Быстрая проверка базы по Рекомендации ERC 2025 по базовой СЛР взрослых. Шесть вопросов — после каждого сразу разбор.</p>
+      <div class="station-meta"><span class="tag">Вопрос ${qi+1} из ${S1_QUESTIONS.length}</span><span class="tag terra">2 балла за верный</span></div>
+      <h3 style="margin-top:6px">${esc(q.q)}</h3>
+      <div id="opts">${opts}</div>
+      <div class="feedback" id="fb"></div>
+      <div class="btn-row"><button class="btn" id="nextQ" hidden>${qi<S1_QUESTIONS.length-1?'Следующий вопрос':'Завершить станцию'}</button></div>`);
+    bindHint(idx);
+    $('#opts').querySelectorAll('.opt').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        if(answered)return;answered=true;
+        const i=+btn.dataset.i,ok=i===q.correct;
+        if(ok)score+=2;
+        $('#opts').querySelectorAll('.opt').forEach(b=>{
+          b.disabled=true;
+          if(+b.dataset.i===q.correct)b.classList.add('correct');
+          else if(b===btn)b.classList.add('wrong');
+        });
+        const fb=$('#fb');fb.className='feedback show '+(ok?'ok':'bad');
+        fb.innerHTML=(ok?'<b>Верно.</b> ':'<b>Мимо.</b> ')+esc(q.fb);
+        $('#nextQ').hidden=false;$('#nextQ').focus();
+      });
+    });
+    $('#nextQ').addEventListener('click',()=>{
+      qi++;answered=false;
+      if(qi<S1_QUESTIONS.length)draw();
+      else{
+        const b=speedBonus(idx,(Date.now()-t0)/1000);
+        completeStation(idx,score);
+        track('quest_station',{station:1,score});
+        showInterim(idx,`Вы набрали <b>${score} из 12</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Главное изменение 2025 года: СМП вызывают при любом человеке без сознания, не дожидаясь подтверждения патологического дыхания, а агональное дыхание и судороги — не признак жизни, а повод начать СЛР.`,'К станции 2 →');
+      }
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 2: Алгоритм «Оценка — вызов — СЛР» ================= */
+function renderS2(){
+  const idx=1;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let seq=[];
+  let bestTextScore=0;
+  let checked=false;
+  let diffPicked=null;
+  let diffScore=0;
+  let fbText={cls:'',html:''};
+  let fbDiff={cls:'',html:''};
+  const bankShuffled=shuffle(S2_BANK);
+
+  function scoreText(){
+    const goodSeq=seq.filter(id=>S2_ORDER.includes(id));
+    const extraWrong=seq.filter(id=>!S2_ORDER.includes(id)).length;
+    let sc=0;
+    for(let i=0;i<S2_ORDER.length;i++)if(goodSeq[i]===S2_ORDER[i])sc+=3;
+    sc-=extraWrong*2;
+    return Math.max(0,sc);
+  }
+  function draw(){
+    const chips=bankShuffled.map(b=>{
+      const used=seq.includes(b.id);
+      return `<button class="chip ${used?'used':''}" data-id="${b.id}" ${used?'disabled':''}>${esc(b.t)}</button>`;
+    }).join('');
+    const asm=seq.length
+      ?seq.map((id,i)=>{const b=S2_BANK.find(x=>x.id===id);return `<button class="chip" data-rm="${i}"><span class="seq-num">${i+1}</span>${esc(b.t)}</button>`}).join('')
+      :'<div class="empty">Кликайте по блокам ниже — они добавятся сюда по порядку. Клик по строке убирает её.</div>';
+    const diffBtns=S2_DIFF.map(d=>{
+      let cls='';
+      if(diffPicked){
+        if(d.ok)cls='correct';
+        else if(d.id===diffPicked)cls='wrong';
+      }
+      return `<button class="opt ${cls}" data-df="${d.id}" ${diffPicked?'disabled':''}><span class="k">•</span><span>${esc(d.t)}</span></button>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <div class="case-box">
+        <b>Клиническая задача:</b> Мужчина 62 лет упал на пол в торговом центре. На оклик и встряхивание за плечи не реагирует, изредка хрипло вздыхает, кожа бледная. Вы один, в руке мобильный телефон, рядом прохожие. Составьте правильную последовательность действий очевидца.
+      </div>
+      <p class="lead">Соберите алгоритм действий очевидца по Рекомендации ERC 2025 по базовой СЛР взрослых из банка блоков (ровно 4 верных блока в правильном порядке, лишние дистракторы штрафуются −2).</p>
+      <div class="subhead">Собранный алгоритм</div>
+      <div class="assemble">${asm}</div>
+      <div class="btn-row">
+        <button class="btn small ghost" id="resetBtn">Сбросить</button>
+        <button class="btn small" id="checkBtn">Проверить диагноз</button>
+      </div>
+      <div class="feedback ${fbText.cls}" id="fb">${fbText.html}</div>
+      <div class="subhead">Банк блоков</div>
+      <div class="bank">${chips}</div>
+      <div id="diffBox" ${checked?'':'hidden'}>
+        <div class="subhead">Клиническая ситуация: спортсмен на дистанции (+3 балла)</div>
+        <p style="font-size:15px;color:var(--ink-2);margin-bottom:8px">Мужчина 24 года упал во время забега на марафоне. Глаза открыты, на оклик не реагирует, дыхание частое и поверхностное. Зрители считают, что он «перегрелся» и предлагают отнести его в тень. Как расценить состояние и что делать?</p>
+        ${diffBtns}
+        <div class="feedback ${fbDiff.cls}" id="fbDiff">${fbDiff.html}</div>
+        <div class="btn-row"><button class="btn" id="finBtn" ${diffPicked?'':'disabled'}>Завершить станцию</button></div>
+      </div>`);
+    bindHint(idx);
+    app.querySelectorAll('[data-id]').forEach(b=>b.addEventListener('click',()=>{seq.push(b.dataset.id);draw()}));
+    app.querySelectorAll('[data-rm]').forEach(b=>b.addEventListener('click',()=>{seq.splice(+b.dataset.rm,1);draw()}));
+    $('#resetBtn').addEventListener('click',()=>{seq=[];draw()});
+    $('#checkBtn').addEventListener('click',()=>{
+      if(seq.length<4){toast('Соберите формулировку минимум из 4 блоков');return}
+      const sc=scoreText();
+      if(sc>bestTextScore)bestTextScore=sc;
+      checked=true;
+      fbText={
+        cls:'show '+(sc>=12?'ok':sc>=6?'info':'bad'),
+        html:sc>=12
+          ?`<b>${sc} из 12 баллов за алгоритм.</b> Последовательность «безопасность → реакция → вызов с громкой связью → оценка дыхания → СЛР → АНД» соответствует ' + KRS + '.`
+          :`<b>${sc} из 12 баллов за алгоритм</b> (лучший результат: ${bestTextScore}/12). Проверьте порядок шагов, необходимость вызова до оценки дыхания и место АНД — при пересборке засчитаем лучший результат.`,
+      };
+      track('quest_station_part',{station:2,part:'diagnosis',score:sc});
+      draw();
+    });
+    app.querySelectorAll('[data-df]').forEach(b=>b.addEventListener('click',()=>{
+      if(diffPicked)return;
+      const d=S2_DIFF.find(x=>x.id===b.dataset.df);
+      diffPicked=d.id;
+      diffScore=d.ok?3:0;
+      fbDiff={
+        cls:'show '+(d.ok?'ok':'bad'),
+        html:d.ok
+          ?'<b>Верно (+3 балла).</b> У спортсменов после остановки сердца дыхание может казаться почти нормальным или частым поверхностным, а глаза — оставаться открытыми. Отсутствие реакции — достаточный повод начать СЛР и как можно быстрее применить АНД.'
+          :'<b>Мимо (0 баллов).</b> Ни тепловой удар, ни ожидание «пока станет ясно» не оправдывают отсрочку: после коллапса на дистанции у спортсмена предполагают остановку сердца. Кратковременные судороги тоже требуют оценки дыхания сразу после их прекращения.'
+      };
+      draw();
+    }));
+    const fin=$('#finBtn');
+    if(fin)fin.addEventListener('click',()=>{
+      const curText=seq.length>=4?scoreText():0;
+      const total=Math.max(bestTextScore,curText)+diffScore;
+      const b=speedBonus(idx,(Date.now()-t0)/1000);
+      completeStation(idx,total);
+      track('quest_station',{station:2,score:total});
+      showInterim(idx,`Итог станции: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Вызов не откладывают ради подтверждения дыхания, СЛР начинают при любых сомнениях, а помощь спортсмену не отличается от помощи любому другому пациенту.`,'К станции 3 →');
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 3: Цепь выживания ================= */
+function renderS3(){
+  const idx=2;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let slots=[null,null,null,null,null];
+  let bestScore=0;
+  let checked=false;
+  let fbState={cls:'',html:''};
+  const fragsShuffled=shuffle(S3_FRAGS);
+
+  function score(){
+    let sc=0;
+    for(let i=0;i<5;i++){
+      if(slots[i]===S3_ORDER[i])sc+=3;
+      else if(i<2)sc-=3;
+    }
+    return Math.max(0,sc);
+  }
+  function fullText(){
+    return slots.map(id=>{const f=S3_FRAGS.find(x=>x.id===id);return f?f.t:''}).filter(Boolean).join(' ');
+  }
+  function draw(){
+    const fragBtns=fragsShuffled.map(f=>{
+      const used=slots.includes(f.id);
+      return `<button class="frag ${used?'used':''}" data-f="${f.id}" ${used?'disabled':''}><span class="k">↦</span><span>${esc(f.t)}</span></button>`;
+    }).join('');
+    const slotHtml=slots.map((id,i)=>{
+      const f=id?S3_FRAGS.find(x=>x.id===id):null;
+      return `<div class="slot ${f?'filled':''}" data-slot="${i}">
+        <span class="lbl">${S3_LABELS[i]}</span>
+        <span>${f?esc(f.t):'<span style="color:var(--ink-2);font-size:14px">выберите звено ниже</span>'}</span>
+      </div>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Цепь выживания при внезапной остановке сердца разделена на 5 звеньев и перемешана. Восстановите последовательность. Ошибка в первых двух позициях штрафуется вдвое.</p>
+      <div class="scheme">${S3_LABELS.map((l,i)=>`${i?'<i>→</i>':''}<span>${l}</span>`).join('')}</div>
+      <div class="slots">${slotHtml}</div>
+      <div class="btn-row">
+        <button class="btn small ghost" id="resetBtn">Сбросить</button>
+        <button class="btn small" id="checkBtn">Проверить цепочку</button>
+      </div>
+      ${fragBtns}
+      <div class="feedback ${fbState.cls}" id="fb">${fbState.html}</div>
+      <div id="storyBox" ${checked?'':'hidden'}>
+        <div class="subhead">Собранная цепь выживания</div>
+        <p id="storyText" style="font-size:15.5px;line-height:1.7">${checked?esc(fullText()):''}</p>
+        <div class="btn-row"><button class="btn" id="finBtn">Завершить станцию</button></div>
+      </div>`);
+    bindHint(idx);
+    app.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+      const free=slots.indexOf(null);if(free===-1){toast('Все 5 позиций заняты — кликните по слоту, чтобы освободить его');return}
+      slots[free]=b.dataset.f;draw();
+    }));
+    app.querySelectorAll('[data-slot]').forEach(s=>s.addEventListener('click',()=>{
+      const i=+s.dataset.slot;if(slots[i]){slots[i]=null;draw()}
+    }));
+    $('#resetBtn').addEventListener('click',()=>{slots=[null,null,null,null,null];draw()});
+    $('#checkBtn').addEventListener('click',()=>{
+      if(slots.some(x=>!x)){toast('Заполните все пять звеньев патогенеза');return}
+      const sc=score();
+      if(sc>bestScore)bestScore=sc;
+      checked=true;
+      fbState={
+        cls:'show '+(sc>=12?'ok':sc>0?'info':'bad'),
+        html:sc>=12
+          ?`<b>${sc} из 15 баллов.</b> Цепь выживания от распознавания коллапса до ранней дефибрилляции выстроена верно.`
+          :`<b>${sc} из 15 баллов</b> (лучший результат: ${bestScore}/15). Переставьте звенья — при завершении засчитаем ваш лучший балл.`,
+      };
+      draw();
+    });
+    const fin=$('#finBtn');
+    if(fin)fin.addEventListener('click',()=>{
+      const curSc=slots.every(Boolean)?score():0;
+      const finalSc=Math.max(bestScore,curSc);
+      const b=speedBonus(idx,(Date.now()-t0)/1000);
+      completeStation(idx,finalSc);
+      track('quest_station',{station:3,score:G.scores[idx]});
+      showInterim(idx,`Итог станции: <b>${G.scores[idx]} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} Выживаемость определяется не отдельным приёмом, а непрерывностью цепи: распознавание → вызов → качественные компрессии → вентиляция → дефибрилляция.`,'К станции 4 →');
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 4: АНД — электроды и разряд ================= */
+function renderS4(){
+  const idx=3;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let chosen=[];
+  let ctrl=null;
+  const stepsShuffled=shuffle(S4_STEPS);
+
+  function draw(){
+    const steps=stepsShuffled.map(s=>`<button class="pick ${chosen.includes(s.id)?'sel':''}" data-s="${s.id}" ${ctrl?'disabled':''}>${esc(s.t)}</button>`).join('');
+    const ctrlBtns=S4_CONTROLS.map(r=>{
+      let cls='';
+      if(ctrl){
+        if(r.ok)cls='correct';
+        else if(r.id===ctrl)cls='wrong';
+      }
+      return `<button class="opt ${cls}" data-r="${r.id}" ${ctrl?'disabled':''}><span class="k">✓</span><span>${esc(r.t)}</span></button>`;
+    }).join('');
+    app.innerHTML=stationShell(idx,`
+      <div class="case-box">
+        <b>Пациент:</b> Женщина 70 лет, остановка сердца в фитнес-клубе. Вы с напарником проводите компрессии, онемение и усталость нарастают. АНД доставлен через 2 минуты, кожа груди сухая. Как действовать с аппаратом?
+      </div>
+      <p class="lead">Соберите тактику работы с АНД по Рекомендации ERC 2025 по базовой СЛР взрослых: выберите <b>ровно 3 верных шага</b> из 8 и <b>1 правило подключения аппарата</b>. В банке есть частые ошибки.
+      <div class="subhead">Шаги работы с АНД — выбрано ${chosen.length} из 3</div>
+      <div class="pick-grid">${steps}</div>
+      <div id="rwBox" ${chosen.length===3?'':'hidden'}>
+        <div class="subhead">Правило подключения АНД (+6 баллов)</div>
+        ${ctrlBtns}
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div id="simBox" class="sim">
+        <b>📊 Клиническое моделирование:</b> <span id="simTxt"></span>
+      </div>
+      <div class="btn-row"><button class="btn" id="finBtn" hidden>Завершить станцию</button></div>`);
+    bindHint(idx);
+    if(!ctrl){
+      app.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
+        const id=b.dataset.s;
+        if(chosen.includes(id))chosen=chosen.filter(x=>x!==id);
+        else{
+          if(chosen.length>=3){toast('Выберите ровно 3 шага — снимите лишний кликом');return}
+          chosen.push(id);
+        }
+        draw();
+      }));
+    }
+    if(chosen.length===3&&!ctrl){
+      app.querySelectorAll('[data-r]').forEach(b=>b.addEventListener('click',()=>{
+        ctrl=b.dataset.r;
+        draw();
+      }));
+    }
+    if(ctrl){
+      const okSteps=chosen.filter(id=>S4_STEPS.find(s=>s.id===id).ok).length;
+      const rwOk=S4_CONTROLS.find(r=>r.id===ctrl).ok;
+      const total=okSteps*3+(rwOk?6:0);
+      const pct=Math.round(35+okSteps*17+(rwOk?14:0));
+      const fb=$('#fb');fb.className='feedback show '+(total>=12?'ok':total>=6?'info':'bad');fb.style.display='block';
+      fb.innerHTML=`<b>Схема собрана: ${total} из 15 баллов.</b> Верных шагов: ${okSteps} из 3; правило подключения АНД — ${rwOk?'доказательное (СЛР не откладывают в ожидании аппарата, но при показаниях разряд наносят без задержки)':'ошибочное (перед разрядом обязательны дополнительные циклы СЛР)'}.`;
+      $('#simBox').classList.add('show');
+      $('#simTxt').textContent=`Электроды накладывают на обнажённую кожу в переднебоковой позиции, разряд при показаниях наносят без дополнительных циклов СЛР, а компрессии возобновляют немедленно: каждая минута задержки дефибрилляции при ФЖ/ЖТ снижает вероятность выживания на 3–6%, а время без контакта с грудной клеткой должно быть минимальным.`;
+      $('#finBtn').hidden=false;
+      $('#finBtn').addEventListener('click',()=>{
+        const b=speedBonus(idx,(Date.now()-t0)/1000);
+        completeStation(idx,total,'tactics',{steps:chosen,ctrl});
+        track('quest_station',{station:4,score:total});
+        showInterim(idx,`Итог станции: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''} АНД — не «последний шанс», а самое эффективное вмешательство при ФЖ/ЖТ: чем короче пауза перед разрядом, тем выше выживаемость.`,'К станции 5 →');
+      });
+    }
+  }
+  draw();
+}
+
+/* ================= Станция 5: Дежурство: четыре вызова ================= */
+function renderS5(){
+  const idx=4;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let round=0,score=0,finished=false,usedSec=0;
+  const log=[];
+  const roundResults=[];
+  const roundTitles=['Торговый центр','Диспетчерский пульт','Фитнес-клуб','Марафон'];
+  const disabledOpts=S5_ROUNDS.map(()=>({}));
+  let loggedRound=-1;
+  let lastFb={cls:'',html:''};
+
+  function ensureRoundLogged(){
+    if(round<S5_ROUNDS.length&&loggedRound!==round){
+      const r=S5_ROUNDS[round];
+      log.push({who:'stu',tag:r.who,text:r.stu});
+      loggedRound=round;
+    }
+  }
+
+  function draw(){
+    if(!finished)ensureRoundLogged();
+    const chatHtml=log.map(m=>`<div class="msg ${m.who}">${m.tag?`<span class="who-tag">${esc(m.tag)}</span>`:''}${esc(m.text)}</div>`).join('');
+
+    if(finished){
+      const finalScore=Math.min(18,score);
+      const passed=finalScore>=11;
+      const summaryRows=roundResults.map((rr,i)=>
+        `<tr><td>Раунд ${i+1}: ${esc(rr.title)}</td><td>${rr.fails?`тупиков: ${rr.fails}`:'без тупиков'}</td><td><b>${rr.score} / ${rr.max}</b></td></tr>`
+      ).join('');
+      app.innerHTML=stationShell(idx,`
+        <p class="lead">Все 4 клинических раунда завершены. Просмотрите итоговую историю решений и разбор баллов перед переходом к финальной станции.</p>
+        <div class="chat">
+          <div class="chat-head">🚑 Клинический чат · Все ${S5_ROUNDS.length} раунда завершены</div>
+          <div class="chat-body" id="chatBody">${chatHtml}</div>
+        </div>
+        <div class="feedback ${lastFb.cls}" id="fb">${lastFb.html}</div>
+        <div class="brief-box">
+          <div class="eyebrow" style="margin-bottom:6px">Конечный результат станции 5</div>
+          <p><b>Набрано:</b> ${finalScore} из 18 баллов (проходной ориентир — 11) · <span style="color:${passed?'var(--ok)':'var(--bad)'};font-weight:800">${passed?'ориентир выполнен':'ниже ориентира'}</span></p>
+          <table class="res" style="margin:10px 0 4px">
+            <tr><th>Клинический раунд</th><th>Тупики</th><th>Баллы</th></tr>
+            ${summaryRows}
+          </table>
+        </div>
+        <div class="btn-row"><button class="btn" id="finS5Btn">Завершить станцию →</button></div>`);
+      bindHint(idx);
+      const cb=$('#chatBody');cb.scrollTop=cb.scrollHeight;
+      $('#finS5Btn').addEventListener('click',()=>{
+        const b=speedBonus(idx,usedSec);
+        completeStation(idx,finalScore);
+        track('quest_station',{station:5,score:finalScore});
+        const verdict=passed?'Проходной порог взят — вы вызываете СМП при любом человеке без сознания, инструктируете компрессии без вентиляции, накладываете электроды на обнажённую кожу и распознаёте остановку сердца у спортсмена.':'Ниже проходного ориентира (11/18): повторите порядок «вызов — дыхание — СЛР», инструктаж диспетчера, тактику с бюстгальтером при дефибрилляции и распознавание остановки сердца у спортсменов.';
+        showInterim(idx,`Итог станции: <b>${finalScore} из 18</b> баллов (ориентир — 11).${b?` Бонус за скорость: <b>+${b}</b>.`:''} ${verdict}`,'К станции 6 →');
+      });
+      return;
+    }
+
+    const r=S5_ROUNDS[round];
+    app.innerHTML=stationShell(idx,`
+      <p class="lead">Симуляция дежурства: 4 клинических раунда (очевидец с телефоном в торговом центре, инструктаж диспетчера, женщина в бюстгальтере при дефибрилляции, спортсмен после коллапса). Опасная ошибка ведёт в тупик и возвращает раунд, частичный ответ даёт половину баллов.</p>
+      <div class="chat">
+        <div class="chat-head">🚑 Клинический чат · Раунд ${round+1} из ${S5_ROUNDS.length}</div>
+        <div class="chat-body" id="chatBody">${chatHtml}</div>
+      </div>
+      <div id="roundOpts">
+        ${r.opts.map((o,i)=>`<button class="opt" data-o="${i}" ${disabledOpts[round][i]?'disabled style="opacity:.4"':''}><span class="k">${'АБВ'[i]}</span><span>${esc(o.t)}</span></button>`).join('')}
+      </div>
+      <div class="feedback ${lastFb.cls}" id="fb">${lastFb.html}</div>`);
+    bindHint(idx);
+    const cb=$('#chatBody');cb.scrollTop=cb.scrollHeight;
+    app.querySelectorAll('[data-o]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const oi=+btn.dataset.o;
+        const o=r.opts[oi];
+        if(o.fail){
+          disabledOpts[round][oi]=true;
+          log.push({who:'me',text:o.t});
+          log.push({who:'sys',text:o.failMsg});
+          lastFb={cls:'show bad',html:'<b>Опасная ошибка:</b> этот вариант заблокирован — выберите безопасную клиническую тактику.'};
+          draw();return;
+        }
+        const maxR=Math.max(...r.opts.map(x=>x.score));
+        const failCount=Object.keys(disabledOpts[round]).length;
+        log.push({who:'me',text:o.t});
+        score+=o.score;
+        roundResults.push({title:roundTitles[round],score:o.score,max:maxR,fails:failCount});
+        lastFb={
+          cls:'show '+(o.score>=maxR?'ok':'info'),
+          html:o.score>=maxR
+            ?(round+1<S5_ROUNDS.length?'<b>Точная клиническая тактика.</b> Переходим к следующему случаю.':'<b>Точная тактика в финальном раунде.</b> Ниже — конечный результат станции 5.')
+            :(round+1<S5_ROUNDS.length?'<b>Тактика неполная</b> (частичные баллы). Помните, что вызов не откладывают ради оценки дыхания, диспетчер инструктирует компрессии без вентиляции, а остановку сердца у спортсмена распознают по отсутствию реакции.':'<b>Тактика в финальном раунде неполная</b> (частичные баллы). Ниже — конечный результат станции 5.')
+        };
+        round++;
+        if(round>=S5_ROUNDS.length){
+          finished=true;
+          usedSec=(Date.now()-t0)/1000;
+        }
+        draw();
+      });
+    });
+  }
+  draw();
+}
+
+/* ================= Станция 6: Защита плана ведения ================= */
+function renderS6(){
+  const idx=5;G.stationIdx=idx;save();
+  const t0=Date.now();
+  let memoWarned=false;
+  app.innerHTML=stationShell(idx,`
+    <p class="lead">Финальный этап: оформите и защитите план реанимации по Рекомендации ERC 2025 по базовой СЛР взрослых. Четыре поля. Памятка спасателю проверяется автоматически: понятный текст с глаголом действия, не длиннее 25 слов. И тактика (п. 3), и контроль качества (п. 4) должны соответствовать выбранному кейсу!</p>
+    <div class="field">
+      <label for="fCase">1. Клинический случай</label>
+      <select id="fCase">${S6_CASES.map(c=>`<option value="${c.id}">${esc(c.t)}</option>`).join('')}</select>
+      <div class="note">Все три кейса рабочие — выберите тактику (п. 3) и план контроля качества (п. 4) строго под выбранный сценарий.</div>
+    </div>
+    <div class="field">
+      <label for="fMemo">2. Памятка спасателю-очевидцу (1–2 предложения)</label>
+      <textarea id="fMemo" rows="2" maxlength="320" placeholder="Например: Проверьте реакцию, вызовите скорую с громкой связью и начинайте компрессии тридцать к двум без пауз."></textarea>
+      <div class="note" id="memoNote">Слов: <b id="wc">0</b> / 25 · нужен глагол действия</div>
+    </div>
+    <div class="field">
+      <label for="fTx">3. Оптимальная тактика реанимации</label>
+      <select id="fTx">${S6_TXS.map(d=>`<option value="${d.id}">${esc(d.t)}</option>`).join('')}</select>
+    </div>
+    <div class="field">
+      <label for="fCtrl">4. Контроль качества СЛР, передача и поддержка спасателей</label>
+      <select id="fCtrl">${S6_CTRL.map(k=>`<option value="${k.id}">${esc(k.t)}</option>`).join('')}</select>
+    </div>
+    <div class="feedback" id="fb"></div>
+    <div class="btn-row"><button class="btn terra" id="pitchBtn">Защитить план ведения</button></div>`);
+  bindHint(idx);
+  const memo=$('#fMemo'),wc=$('#wc');
+  memo.addEventListener('input',()=>{wc.textContent=memo.value.trim().split(/\s+/).filter(Boolean).length});
+  $('#pitchBtn').addEventListener('click',()=>{
+    const text=memo.value.trim();
+    const words=text.split(/\s+/).filter(Boolean).length;
+    const verb=hasVerb(text);
+    const fb=$('#fb');
+    if(!text||words>25||!verb){
+      if(!memoWarned){
+        memoWarned=true;
+        fb.className='feedback show bad';fb.style.display='block';
+        fb.innerHTML=`<b>Памятка не пройдёт проверку</b> (${!text?'пусто':words>25?'больше 25 слов':'нет глагола действия'}). Первая правка бесплатна — поправьте и защищайте снова.`;
+        $('#memoNote').innerHTML='<span class="err">Проверьте: 1–2 предложения, ≤ 25 слов, есть глагол действия.</span>';
+        return;
+      }
+    }
+    const memoOk=Boolean(text&&words<=25&&verb);
+    const cObj=S6_CASES.find(c=>c.id===$('#fCase').value);
+    const tObj=S6_TXS.find(d=>d.id===$('#fTx').value);
+    const kObj=S6_CTRL.find(k=>k.id===$('#fCtrl').value);
+    const needTxObj=S6_TXS.find(d=>d.id===cObj.needTx);
+    const needCtrlObj=S6_CTRL.find(k=>k.id===cObj.needCtrl);
+    const caseScore=3;
+    const memoScore=memoOk?6:0;
+    const txOk=(tObj.id===cObj.needTx);
+    const txScore=txOk?3:0;
+    const ctrlOk=(kObj.id===cObj.needCtrl);
+    const ctrlScore=ctrlOk?3:0;
+    const total=caseScore+memoScore+txScore+ctrlScore;
+    const b=speedBonus(idx,(Date.now()-t0)/1000);
+    completeStation(idx,total,'brief',{caseText:cObj.t,memo:text||'—',tx:tObj.t,ctrl:kObj.t});
+    track('quest_station',{station:6,score:total});
+    showInterim(idx,`План ведения защищён: <b>${total} из 15</b> баллов.${b?` Бонус за скорость: <b>+${b}</b>.`:''}
+      ${!memoOk?'<br>⚠️ Памятка не прошла автопроверку (нужен глагол действия и объём ≤ 25 слов).':''}
+      ${!txOk?`<br>⚠️ Терапия не соответствует выбранному кейсу: оптимально — <b>${esc(needTxObj.t)}</b>.`:''}
+      ${!ctrlOk?`<br>⚠️ Контроль и профилактика не соответствуют выбранному кейсу: оптимально — <b>${esc(needCtrlObj.t)}</b>.`:''}`,'К финальному экрану →');
+  });
+}
+
+/* ================= Финал ================= */
+function finishGame(byTimer){
+  if(!G||G.done)return;
+  G.done=true;G.screen='final';save();stopTick();
+  $('#reminder').classList.remove('show');
+  const total=totalScore();
+  let verdict,badge,advices=[];
+  if(total>=70){verdict='Допуск к проведению базовой сердечно-лёгочной реанимации у взрослых подтверждён';badge='🏅 Мастер базовой СЛР'}
+  else if(total>=40){verdict='Условно: доработать слабые разделы';badge=null}
+  else{verdict='Рестарт: повторите Рекомендации ERC 2025 по базовой СЛР взрослых';badge=null}
+
+  const tips={
+    1:'повторите распознавание остановки сердца: вызов СМП при любом человеке без сознания, критерий «не реагирует и не дышит нормально», агональное дыхание в 30–60% случаев, судороги, роль диспетчера, компрессии 5–6 см и 100–120 в минуту, фракция компрессий не ниже 60% (Рекомендации ERC 2025, разд. «Распознавание остановки сердца», «Роль диспетчера», «Высококачественные компрессии»)',
+    2:'разберите алгоритм очевидца: безопасность → проверка реакции → вызов с громкой связью → оценка дыхания → СЛР 30:2 или непрерывные компрессии → АНД; особенности у спортсменов и после судорог (Рекомендации ERC 2025, разд. «Оповещение экстренных служб», «Патологическое дыхание», «Судороги»)',
+    3:'повторите цепь выживания: распознавание → вызов и инструктаж диспетчера → высококачественные компрессии → вентиляция 30:2 или непрерывные компрессии → ранняя дефибрилляция и передача бригаде; каждая минута задержки разряда снижает выживаемость на 3–6% (Рекомендации ERC 2025, разд. «Искусственное дыхание», «Использование АНД»)',
+    4:'сверьте правила работы с АНД: электроды на обнажённую кожу в переднебоковой позиции, никто не касается пострадавшего во время анализа ритма, разряд без дополнительных циклов СЛР, немедленное возобновление компрессий, разряд не наносят при асистолии (Рекомендации ERC 2025, разд. «Как и когда использовать АНД», «Размещение электродов»)',
+    5:'отработайте четыре ситуации: одинокий очевидец с телефоном, инструктаж диспетчера для неумеющего СЛР, дефибрилляция у женщины в бюстгальтере, спортсмен после коллапса с сохранным дыханием (Рекомендации ERC 2025, разд. «Снятие бюстгальтера перед дефибрилляцией», «Патологическое дыхание»)',
+    6:'сверьте качество СЛР и организацию: глубина и частота компрессий, полное расправление, фракция компрессий ≥60%, стандартная СЛР при ожирении, «режим СЛР» матраса и отказ от спинных досок, непрерывные компрессии после установки воздуховода, разбор события и психологическая поддержка спасателей (Рекомендации ERC 2025, разд. «Поверхность для компрессий», «Проведение СЛР у пациентов с ожирением», «Безопасность»)'
+  };
+  for(let i=1;i<=6;i++){
+    const sc=G.scores[i-1]||0,mx=STATIONS[i].max;
+    if(sc<mx*0.6){
+      advices.push(`<b>${STATIONS[i].icon} ${STATIONS[i].name}</b> (${sc}/${mx}): ${tips[i]}.`);
+    }
+  }
+  const brief=G.data.brief||{caseText:'—',memo:'—',tx:'—',ctrl:'—'};
+  const usedSec=TOTAL_TIME-Math.max(0,G.remaining);
+
+  let lb=[];try{lb=JSON.parse(localStorage.getItem(SAVE_KEY+'_lb')||'[]')}catch(e){}
+  const entry={name:G.name,score:total,time:usedSec,date:new Date().toISOString().slice(0,10)};
+  lb.push(entry);lb.sort((a,b)=>b.score-a.score||a.time-b.time);lb=lb.slice(0,10);
+  try{localStorage.setItem(SAVE_KEY+'_lb',JSON.stringify(lb))}catch(e){}
+  track('quest_finish',{score:total,verdict});
+
+  const rows=[1,2,3,4,5,6].map(i=>
+    `<tr><td>${STATIONS[i].icon} ${STATIONS[i].name}</td><td>${STATIONS[i].skill}</td><td>${G.scores[i-1]||0} / ${STATIONS[i].max}</td></tr>`
+  ).join('');
+
+  app.innerHTML=`<div class="card">
+    <div class="eyebrow">Финальный экран${byTimer?' · время вышло':''}</div>
+    <h1 style="font-size:clamp(24px,5vw,34px)">${byTimer?'⏱ Время вышло — вердикт по накопленным баллам':'📋 Вердикт зачётной комиссии'}</h1>
+    <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:8px 0">
+      <div class="total-big">${total}</div>
+      <div style="color:var(--ink-2);font-weight:700">из 100 баллов · ${fmtTime(usedSec)}</div>
+    </div>
+    <div class="verdict" style="color:${total>=70?'var(--ok)':total>=40?'var(--terra)':'var(--bad)'}">${verdict}</div>
+    ${badge?`<div class="badge">${badge}</div>`:''}
+    <div class="brief-box">
+      <div class="eyebrow" style="margin-bottom:6px">Ваш план ведения</div>
+      <p><b>Кейс:</b> ${esc(brief.caseText)}</p>
+      <p><b>Памятка семье:</b> ${esc(brief.memo)}</p>
+      <p><b>Выбор терапии:</b> ${esc(brief.tx)}</p>
+      <p><b>Контроль и профилактика:</b> ${esc(brief.ctrl)}</p>
+    </div>
+    <table class="res">
+      <tr><th>Станция</th><th>Навык</th><th>Баллы</th></tr>
+      ${rows}
+      <tr><td>⚡ Бонусы и подсказки</td><td>Скорость / подсказки</td><td>+${G.bonus} / −${G.penalty}</td></tr>
+    </table>
+    ${advices.length?`<div class="subhead">Персональные рекомендации</div>${advices.map(a=>`<div class="advice">${a}</div>`).join('')}`:'<div class="feedback ok show" style="display:block"><b>Сильная клиническая подготовка:</b> слабых разделов не выявлено — вы уверенно ориентируетесь в Рекомендации ERC 2025 по базовой СЛР взрослых.</div>'}
+    <div class="btn-row">
+      <button class="btn" id="copyBtn">📄 Скопировать результат</button>
+      <button class="btn ghost" id="lbBtn">🏆 Лидерборд</button>
+      <button class="btn ghost" id="againBtn">🔁 Играть снова</button>
+    </div>
+  </div>`;
+  updateHud();
+  $('#copyBtn').addEventListener('click',()=>{
+    const weak=advices.length?`слабые разделы: ${advices.length}`:'без слабых разделов';
+    const line=`${G.name} — ${total}/100 — «${verdict}» — ${fmtTime(usedSec)} — ${weak}`;
+    const done=()=>toast('Результат скопирован — передайте строку преподавателю');
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(line).then(done).catch(()=>{fallbackCopy(line);done()})}
+    else{fallbackCopy(line);done()}
+  });
+  function fallbackCopy(t){
+    const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy')}catch(e){}
+    ta.remove();
+  }
+  $('#lbBtn').addEventListener('click',showLeaderboard);
+  $('#againBtn').addEventListener('click',()=>{clearSave();renderStart()});
+}
+
+function showLeaderboard(){
+  let lb=[];try{lb=JSON.parse(localStorage.getItem(SAVE_KEY+'_lb')||'[]')}catch(e){}
+  const cur=G&&G.done?{name:G.name,score:totalScore()}:null;
+  $('#modalBody').innerHTML=`<h2 style="margin-bottom:8px">🏆 Локальный лидерборд</h2>
+    <p style="color:var(--ink-2);font-size:14px;margin-bottom:12px">Топ-10 в этом браузере. Для общей ведомости преподавателя используйте кнопку «Скопировать результат».</p>
+    ${lb.length?lb.map((e,i)=>`<div class="lb-row ${cur&&e.name===cur.name&&e.score===cur.score&&i===lb.findIndex(x=>x.name===cur.name&&x.score===cur.score)?'you':''}">
+      <span>${i+1}. ${esc(e.name)}</span><span><b>${e.score}</b> · ${fmtTime(e.time)}</span></div>`).join('')
+      :'<p>Пока пусто — станьте первым.</p>'}
+    <div class="btn-row"><button class="btn small ghost" id="closeModal">Закрыть</button></div>`;
+  $('#modal').classList.add('open');
+  $('#closeModal').addEventListener('click',()=>$('#modal').classList.remove('open'));
+}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});
+
+/* ================= Маршрутизатор ================= */
+function renderStation(i){
+  G.screen='s'+i;updateHud();
+  [renderS1,renderS2,renderS3,renderS4,renderS5,renderS6][i]();
+}
+renderStart();
+</script>
+</body>
+</html>
